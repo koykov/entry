@@ -55,6 +55,6 @@ func (e *Entry48) Reset() {
 	*e = 0
 }
 
-func (e *Entry48) DebugString() string {
+func (e *Entry48) String() string {
 	return fmt.Sprintf("%d: lo %d hi %d", *e, e.Lo(), e.Hi())
 }
