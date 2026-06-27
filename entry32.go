@@ -33,6 +33,24 @@ func (e *Entry32) Hi() uint16 {
 	return uint16(*e)
 }
 
+// ExtractFrom takes [lo:hi] subslice from b.
+func (e *Entry32) ExtractFrom(b []byte) []byte {
+	lo, hi := e.Decode()
+	if int(lo) < len(b) && lo <= hi {
+		return b[lo:hi]
+	}
+	return nil
+}
+
+// ExtractFromString takes [lo:hi] substring from s.
+func (e *Entry32) ExtractFromString(s string) string {
+	lo, hi := e.Decode()
+	if int(lo) < len(s) && lo <= hi {
+		return s[lo:hi]
+	}
+	return ""
+}
+
 func (e *Entry32) Reset() {
 	*e = 0
 }
